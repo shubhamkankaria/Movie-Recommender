@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - AI Movie Recommender</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">&#9670;</span>
+                <span class="logo-text">CineMatch</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#discover" class="nav-link" data-page="discover">Discover</a>
+                <a href="#trending" class="nav-link" data-page="trending">Trending</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Powered by AI
+            </div>
+            <h1 class="hero-title">
+                Find Your Next
+                <span class="gradient-text">Favorite Movie</span>
+            </h1>
+            <p class="hero-subtitle">
+                Our hybrid recommendation engine combines content analysis with collaborative filtering
+                to discover movies you'll love.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="hero-search" class="search-input" placeholder="Search for a movie..." autocomplete="off">
+                    <div id="search-results" class="search-dropdown"></div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">{{ stats.total_movies }}</span>
+                    <span class="stat-label">Movies</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ stats.total_users }}</span>
+                    <span class="stat-label">Users</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">100K+</span>
+                    <span class="stat-label">Ratings</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ stats.total_genres }}</span>
+                    <span class="stat-label">Genres</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discover Section -->
+    <section class="section" id="discover">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Discover Movies</h2>
+                <p class="section-subtitle">Enter a movie you love and get personalized recommendations</p>
+            </div>
+
+            <div class="discover-grid">
+                <!-- Source Movie Input -->
+                <div class="card discover-input-card">
+                    <div class="card-header">
+                        <h3>Choose a Movie</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label>Movie Title</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="movie-input" placeholder="e.g., Star Wars, The Matrix..." autocomplete="off">
+                                <div id="movie-dropdown" class="search-dropdown"></div>
+                            </div>
+                        </div>
+
+                        <div id="source-movie" class="source-movie hidden">
+                            <div class="source-movie-info">
+                                <span class="source-movie-title"></span>
+                                <div class="source-movie-meta">
+                                    <span class="source-movie-genres"></span>
+                                    <span class="source-movie-rating"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Recommendation Method</label>
+                            <div class="method-selector">
+                                <button class="method-btn active" data-method="hybrid">
+                                    <span class="method-icon">&#9878;</span>
+                                    <span class="method-name">Hybrid</span>
+                                    <span class="method-desc">Best of both worlds</span>
+                                </button>
+                                <button class="method-btn" data-method="content">
+                                    <span class="method-icon">&#9733;</span>
+                                    <span class="method-name">Content</span>
+                                    <span class="method-desc">Similar genres</span>
+                                </button>
+                                <button class="method-btn" data-method="collaborative">
+                                    <span class="method-icon">&#9823;</span>
+                                    <span class="method-name">User-based</span>
+                                    <span class="method-desc">Similar tastes</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button id="recommend-btn" class="btn btn-primary btn-full" disabled>
+                            <span class="btn-text">Get Recommendations</span>
+                            <span class="btn-loader hidden"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="card discover-results-card">
+                    <div class="card-header">
+                        <h3 id="results-title">Recommendations</h3>
+                        <span id="results-count" class="results-count"></span>
+                    </div>
+                    <div class="card-body">
+                        <div id="recommendations" class="recommendations-grid">
+                            <div class="empty-state">
+                                <div class="empty-icon">&#127916;</div>
+                                <p>Select a movie to get started</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="section section-dark" id="trending">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Trending Movies</h2>
+                <p class="section-subtitle">Top rated movies loved by our community</p>
+            </div>
+
+            <div class="trending-grid">
+                {% for movie in trending %}
+                <div class="trending-card" data-title="{{ movie.title }}">
+                    <div class="trending-rank">#{{ loop.index }}</div>
+                    <div class="trending-content">
+                        <h4 class="trending-title">{{ movie.title }}</h4>
+                        <div class="trending-genres">
+                            {% for genre in movie.genres[:3] %}
+                            <span class="genre-tag">{{ genre }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="trending-meta">
+                            <span class="trending-rating">
+                                <span class="star">&#9733;</span> {{ movie.rating }}
+                            </span>
+                            <span class="trending-count">{{ movie.num_ratings }} ratings</span>
+                            <span class="trending-year">{{ movie.year }}</span>
+                        </div>
+                    </div>
+                    <button class="trending-use-btn" title="Get recommendations for this movie">&#8594;</button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">&#9670;</span>
+                    <span class="logo-text">CineMatch</span>
+                </div>
+                <p class="footer-text">AI-Powered Movie Recommendations</p>
+                <div class="footer-tech">
+                    <span>Flask</span>
+                    <span>Pandas</span>
+                    <span>Scikit-learn</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
